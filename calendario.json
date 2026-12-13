@@ -1,0 +1,30 @@
+{
+  "mostrar": false,
+  "temporada": "temporada 2026",
+  "partidos": [
+    {
+      "local": "CD Tranque Vergara",
+      "visita": "Deportivo Norte",
+      "fecha": "Sábado 15 de mayo",
+      "hora": "16:00 hrs",
+      "lugar": "Estadio Municipal",
+      "marcador": ""
+    },
+    {
+      "local": "Atlético Sur",
+      "visita": "CD Tranque Vergara",
+      "fecha": "Domingo 8 de mayo",
+      "hora": "15:00 hrs",
+      "lugar": "Cancha Atlético Sur",
+      "marcador": "2 - 1"
+    },
+    {
+      "local": "CD Tranque Vergara",
+      "visita": "Unión Central",
+      "fecha": "Domingo 1 de mayo",
+      "hora": "16:30 hrs",
+      "lugar": "Estadio Municipal",
+      "marcador": "3 - 3"
+    }
+  ]
+}

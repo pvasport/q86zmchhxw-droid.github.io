@@ -1,0 +1,15 @@
+{
+  "albumes": [
+    {
+      "titulo": "Semillero Tranque Vergara",
+      "descripcion": "Fotos y video del semillero en cancha.",
+      "fotos": []
+    }
+  ],
+  "enlaces": [
+    {
+      "titulo": "Ver álbum completo en Google Fotos",
+      "url": "https://photos.app.goo.gl/4afh6ywT8mtB7oAe9"
+    }
+  ]
+}
