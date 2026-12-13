@@ -14,16 +14,21 @@
     <meta property="og:image" content="https://q86zmchhxw-droid.github.io/media/og-image.jpg">
     <meta property="og:url" content="https://q86zmchhxw-droid.github.io/">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="media/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="media/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        @font-face { font-family: 'Montserrat'; src: url(media/fonts/montserrat.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'Open Sans'; src: url(media/fonts/open-sans.woff2) format('woff2'); font-weight: 300 800; font-display: swap; }
+        i.ic { display: inline-flex; align-items: center; justify-content: center; font-style: normal; line-height: 1; }
+        i.ic svg { width: 1em; height: 1em; fill: currentColor; }
+
         [hidden] { display: none !important; }
 
         :root {
             --primary-blue: #25c5d3;
             --secondary-blue: #25c5d3;
+            --primary-text: #0a7480; /* calipso oscuro para textos (contraste 5.5:1) */
+            --navy: #0f1f4a;
             --accent-red: #dc2626;
             --light-red: #ef4444;
             --white: #ffffff;
@@ -42,7 +47,7 @@
         }
 
         html {
-            font-size: clamp(14px, 1.2vw, 18px);
+            font-size: clamp(16px, 0.4vw + 11px, 18px);
             scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
@@ -118,7 +123,7 @@
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
             font-size: clamp(0.85rem, 2.5vw, 1.1rem);
-            color: var(--primary-blue);
+            color: var(--primary-text);
             line-height: 1.2;
         }
 
@@ -172,9 +177,11 @@
             background: none;
             border: none;
             font-size: 1.5rem;
-            color: var(--primary-blue);
+            color: var(--primary-text);
             cursor: pointer;
             padding: 0.5rem;
+            min-width: 44px;
+            min-height: 44px;
             z-index: 1001;
         }
 
@@ -233,7 +240,10 @@
         /* ========== HERO SECTION ========== */
         .hero {
             min-height: 100svh;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #0f1f4a 100%);
+            background:
+                radial-gradient(ellipse at 85% 35%, rgba(37,197,211,0.45), transparent 55%),
+                radial-gradient(ellipse at 0% 100%, rgba(37,197,211,0.25), transparent 50%),
+                linear-gradient(160deg, #0d2a52 0%, var(--navy) 70%);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -307,7 +317,7 @@
         }
 
         .hero-content h1 span {
-            color: var(--accent-red);
+            color: var(--light-red);
             display: block;
         }
 
@@ -351,6 +361,7 @@
             border: none;
             cursor: pointer;
             font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            min-height: 48px;
             white-space: nowrap;
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
@@ -380,7 +391,7 @@
 
         .btn-outline:hover {
             background: var(--white);
-            color: var(--primary-blue);
+            color: var(--primary-text);
         }
 
         .hero-logo {
@@ -450,7 +461,7 @@
         .stat-item h3 {
             font-size: clamp(1.5rem, 4vw, 2rem);
             font-weight: 900;
-            color: var(--accent-red);
+            color: var(--light-red);
         }
 
         .stat-item p {
@@ -473,7 +484,7 @@
 
         .section-header h2 {
             font-size: clamp(1.75rem, 4vw, 2.5rem);
-            color: var(--primary-blue);
+            color: var(--primary-text);
             margin-bottom: 0.5rem;
             text-transform: uppercase;
         }
@@ -569,14 +580,15 @@
 
         .about-content h3 {
             font-size: clamp(1.5rem, 3vw, 2rem);
-            color: var(--primary-blue);
+            color: var(--primary-text);
             margin-bottom: 1rem;
         }
 
         .about-content p {
             color: var(--gray);
             margin-bottom: 1.5rem;
-            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            font-size: max(1rem, 16px);
+            line-height: 1.7;
         }
 
         .about-features {
@@ -606,7 +618,7 @@
         }
 
         .feature-box h4 {
-            color: var(--primary-blue);
+            color: var(--primary-text);
             margin-bottom: 0.25rem;
             font-size: clamp(0.9rem, 2vw, 1rem);
         }
@@ -669,7 +681,7 @@
             padding: clamp(1rem, 3vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
             display: flex; align-items: center; justify-content: space-between; gap: 1rem;
         }
-        .division-info h3 { color: var(--primary-blue); font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
+        .division-info h3 { color: var(--primary-text); font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
         .division-info p { color: var(--gray); font-size: .85rem; }
         .division-badge {
             background: var(--accent-red); color: var(--white); border-radius: 99px;
@@ -807,7 +819,7 @@
         }
 
         .album { margin-bottom: clamp(2rem, 5vw, 3rem); }
-        .album h3 { color: var(--primary-blue); font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+        .album h3 { color: var(--primary-text); font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
         .album > p { color: var(--gray); margin: .25rem 0 1rem; }
         .album-grid {
             display: grid;
@@ -846,6 +858,55 @@
         .lb-close { top: 1rem; right: 1rem; }
         .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
         .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+        /* ========== HISTORIA: LEER MÁS ========== */
+        .read-more {
+            display: inline-flex; align-items: center; gap: .5rem; margin: .25rem 0 1.5rem;
+            background: none; border: 2px solid var(--primary-text); color: var(--primary-text);
+            font: 700 .9rem 'Montserrat', sans-serif; padding: .7rem 1.2rem; border-radius: 99px; cursor: pointer;
+            min-height: 44px;
+        }
+        .read-more:hover, .read-more:focus-visible { background: var(--primary-text); color: var(--white); outline: none; }
+        .read-more[aria-expanded="true"] i.ic { transform: rotate(180deg); }
+        .read-more i.ic { transition: transform .3s; }
+
+        /* ========== AUSPICIADORES ========== */
+        .sponsors { background: var(--off-white); }
+        .sponsor-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2rem); }
+        .sponsor {
+            display: grid; place-items: center; width: clamp(130px, 28vw, 180px); aspect-ratio: 3/2;
+            background: var(--white); border-radius: 16px; padding: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            color: var(--dark); font-weight: 700; text-align: center; text-decoration: none;
+        }
+        .sponsor img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .sponsor-cta { text-align: center; margin-top: 1.5rem; }
+        .sponsor-cta a { display: inline-block; padding: .75rem .5rem; color: var(--primary-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+        /* ========== DIVISIONES: INSCRIPCIÓN ========== */
+        .division-meta { color: var(--gray); font-size: .85rem; margin-top: .15rem; }
+        .division-cta {
+            display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .55rem 1rem;
+            border-radius: 99px; background: #25d366; color: #073b1c; font: 700 .85rem 'Montserrat', sans-serif;
+            text-decoration: none; white-space: nowrap; flex-shrink: 0;
+        }
+        .division-cta:hover, .division-cta:focus-visible { background: #1ebe5b; outline: none; }
+
+        /* ========== CÓMO LLEGAR ========== */
+        .map-link {
+            display: inline-flex; align-items: center; gap: .4rem; margin-top: .4rem; min-height: 44px;
+            color: var(--primary-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+        }
+
+        /* ========== WHATSAPP FLOTANTE ========== */
+        .wa-float {
+            position: fixed; z-index: 900;
+            right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+            width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff;
+            display: grid; place-items: center; font-size: 1.9rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform .25s, opacity .25s;
+        }
+        .wa-float:hover, .wa-float:focus-visible { transform: scale(1.08); outline: none; }
+        .wa-float.is-hidden { opacity: 0; transform: scale(.6); pointer-events: none; }
 
         /* ========== VIDEOS SECTION ========== */
         .videos { background: var(--white); }
@@ -897,7 +958,7 @@
 
         .contact-info h3 {
             font-size: clamp(1.25rem, 3vw, 1.75rem);
-            color: var(--primary-blue);
+            color: var(--primary-text);
             margin-bottom: 1.5rem;
         }
 
@@ -922,7 +983,7 @@
         }
 
         .contact-item h4 {
-            color: var(--primary-blue);
+            color: var(--primary-text);
             margin-bottom: 0.25rem;
             font-size: clamp(0.85rem, 2vw, 1rem);
         }
@@ -948,7 +1009,7 @@
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
-            color: var(--primary-blue);
+            color: var(--primary-text);
             font-weight: 600;
             font-size: clamp(0.8rem, 1.8vw, 0.9rem);
         }
@@ -961,7 +1022,7 @@
             border: 2px solid var(--light-gray);
             border-radius: 12px;
             font-family: 'Open Sans', sans-serif;
-            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-size: max(16px, 1rem); /* 16px mínimo: evita el zoom automático del iPhone */
             transition: all 0.3s;
             background: var(--white);
             -webkit-appearance: none;
@@ -1066,8 +1127,8 @@
         }
 
         .footer-social a {
-            width: clamp(35px, 8vw, 40px);
-            height: clamp(35px, 8vw, 40px);
+            width: 44px;
+            height: 44px;
             background: rgba(255,255,255,0.1);
             border-radius: 50%;
             display: flex;
@@ -1157,6 +1218,7 @@
     </style>
 </head>
 <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol><symbol id="i-times" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol><symbol id="i-calendar" viewBox="0 0 448 512"><path d="M96 32l0 32L48 64C21.5 64 0 85.5 0 112l0 48 448 0 0-48c0-26.5-21.5-48-48-48l-48 0 0-32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 32L160 64l0-32c0-17.7-14.3-32-32-32S96 14.3 96 32zM448 192L0 192 0 464c0 26.5 21.5 48 48 48l352 0c26.5 0 48-21.5 48-48l0-272z"/></symbol><symbol id="i-camera" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0L362.9 64.8C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></symbol><symbol id="i-chevron-left" viewBox="0 0 320 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></symbol><symbol id="i-chevron-right" viewBox="0 0 320 512"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-clock" viewBox="0 0 512 512"><path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol><symbol id="i-heart" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></symbol><symbol id="i-images" viewBox="0 0 576 512"><path d="M160 32c-35.3 0-64 28.7-64 64l0 224c0 35.3 28.7 64 64 64l352 0c35.3 0 64-28.7 64-64l0-224c0-35.3-28.7-64-64-64L160 32zM396 138.7l96 144c4.9 7.4 5.4 16.8 1.2 24.6S480.9 320 472 320l-144 0-48 0-80 0c-9.2 0-17.6-5.3-21.6-13.6s-2.9-18.2 2.9-25.4l64-80c4.6-5.7 11.4-9 18.7-9s14.2 3.3 18.7 9l17.3 21.6 56-84C360.5 132 368 128 376 128s15.5 4 20 10.7zM192 128a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120L0 344c0 75.1 60.9 136 136 136l320 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-320 0c-48.6 0-88-39.4-88-88l0-224z"/></symbol><symbol id="i-map-marker-alt" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol><symbol id="i-play" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol><symbol id="i-shield-alt" viewBox="0 0 512 512"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></symbol><symbol id="i-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></symbol><symbol id="i-trophy" viewBox="0 0 576 512"><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"/></symbol><symbol id="i-user-plus" viewBox="0 0 640 512"><path d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3zM504 312l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></symbol><symbol id="i-users" viewBox="0 0 640 512"><path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"/></symbol><symbol id="i-route" viewBox="0 0 512 512"><path d="M512 96c0 50.2-59.1 125.1-84.6 155c-3.8 4.4-9.4 6.1-14.5 5L320 256c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c53 0 96 43 96 96s-43 96-96 96l-276.4 0c8.7-9.9 19.3-22.6 30-36.8c6.3-8.4 12.8-17.6 19-27.2L416 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0c-53 0-96-43-96-96s43-96 96-96l39.8 0c-21-31.5-39.8-67.7-39.8-96c0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8C59.8 473 0 402.5 0 352c0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9c-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM416 128a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol><symbol id="i-handshake" viewBox="0 0 640 512"><path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8 512 128l-.7 0-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48 0 224 28.2 0 91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16L0 352c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32l0-224-80 0zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128l0 224c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32l0-208c0-8.8-7.2-16-16-16l-80 0zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z"/></symbol><symbol id="i-facebook-f" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol><symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></symbol></svg>
 
     <!-- Mobile Overlay -->
     <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMenu()"></div>
@@ -1180,8 +1242,8 @@
                 <li><a href="#videos" onclick="closeMenu()">Videos</a></li>
                 <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
             </ul>
-            <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menú">
-                <i class="fas fa-bars" id="menuIcon"></i>
+            <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false" aria-controls="navLinks">
+                <i class="ic" id="menuIcon"><svg aria-hidden="true"><use href="#i-bars"/></svg></i>
             </button>
         </div>
     </nav>
@@ -1194,10 +1256,10 @@
                 <p class="tagline">Pasión, compromiso y garra en cada partido. ¡Somos el orgullo de nuestro barrio!</p>
                 <div class="hero-buttons">
                     <a href="#contacto" class="btn btn-primary">
-                        <i class="fas fa-user-plus"></i> Únete al Equipo
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-user-plus"/></svg></i> Únete al Equipo
                     </a>
                     <a href="#equipo" class="btn btn-outline">
-                        <i class="fas fa-users"></i> Nuestras Divisiones
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></i> Nuestras Divisiones
                     </a>
                 </div>
             </div>
@@ -1209,20 +1271,12 @@
         </div>
         <div class="hero-stats">
             <div class="stat-item">
-                <h3>25+</h3>
+                <h3 id="aniosHistoria">69</h3>
                 <p>Años de Historia</p>
             </div>
             <div class="stat-item">
                 <h3>30+</h3>
                 <p>Jugadores</p>
-            </div>
-            <div class="stat-item">
-                <h3>15</h3>
-                <p>Títulos</p>
-            </div>
-            <div class="stat-item">
-                <h3>500+</h3>
-                <p>Hinchas</p>
             </div>
         </div>
     </section>
@@ -1236,9 +1290,8 @@
                 <p>Más que un club, somos una familia unida por el amor al fútbol</p>
             </div>
             <div class="about-grid">
-                <div class="about-image fade-in">
+                <div class="about-image">
                     <div class="img-placeholder">
-                        <i class="fas" style="font-size:clamp(3rem,10vw,6rem);color:rgba(255,255,255,0.2)"></i>
                         <img src="media/fundadores.jpg" alt="Integrantes históricos del club" loading="lazy" width="900" height="839">
                     </div>
                 </div>
@@ -1246,36 +1299,41 @@
                     <h3>Historia y Tradición</h3>
                     <p>La historia de nuestro club se remonta a la década de los años 50. Oficialmente, el Club Deportivo Tranque Vergara nace el 14 de febrero de 1957. Según relatan vecinos y antiguos integrantes, su origen se encuentra en las tardes recreativas dominicales realizadas en el Tranque de Forestal (Paradero 4), donde se reunían amigos del comité de aquellos años, conocido como Tranque Vergara.</p>
                     <p>Fue en ese espacio donde surgió la idea de formar un equipo de fútbol recreativo entre ellos, dando así origen al nombre del club: Tranque Vergara.</p>
+                    <div class="more-text" id="historiaMas" hidden>
                     <p>Entre los fundadores destacan varios nombres, pero los más representativos son Eduardo Urra, Juan Olivares, Pedro Castillo, Juan Castillo, el Sr. Mancilla y Jorge Cabrera (conocido como “Choche”).</p>
                     <p>Con el paso de los años, algunos integrantes comenzaron a reunirse en el Círculo La Estrella del Paradero 5, lo que dio lugar a una pequeña división. Algunos de ellos emigraron a otros sectores del cerro, donde también dejaron huella formando parte de otros clubes, como Olímpico, Huracán, entre otros.</p>
                     <p>Respecto a los colores del club, existe una historia muy particular. Don Juan Castillo tuvo una gran influencia en su definición. En los inicios, debido a la falta de indumentaria deportiva, los dirigentes debían solicitar camisetas, pantalones y medias prestadas a un club de Santa Inés, cuyos colores eran azul marino. Esto se mantuvo mientras se realizaban actividades para reunir recursos y adquirir equipamiento propio.</p>
                     <p>Con el tiempo, y considerando que ya existía otro club con el color azul, don Juan Castillo decidió cambiarlo por un tono calipso, principalmente por preferencia personal. Posteriormente, los colores fueron evolucionando con la incorporación de detalles en blanco, amarillo y negro, hasta consolidarse finalmente en los colores que hoy nos representan: rojo y calipso.</p>
-                    <p>Fundado con la pasión del barrio, CD Tranque Vergara ha sido durante más de dos décadas el símbolo del deporte y la unión comunitaria. Nuestros colores azul, rojo y blanco representan la lealtad, la pasión y la pureza de nuestros ideales.</p>
+                    <p>Fundado con la pasión del barrio, desde 1957 CD Tranque Vergara es símbolo del deporte y la unión comunitaria. Nuestros colores, rojo y calipso, representan la pasión y el orgullo de nuestro cerro.</p>
                     <p>Cada entrenamiento, cada partido y cada gol es una oportunidad para demostrar que el fútbol amateur es el corazón palpitante del deporte nacional.</p>
+                    </div>
+                    <button class="read-more" type="button" aria-expanded="false" aria-controls="historiaMas">
+                        <span>Leer la historia completa</span> <i class="ic"><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></i>
+                    </button>
                     <div class="about-features">
                         <div class="feature-box">
-                            <i class="fas fa-heart"></i>
+                            <i class="ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></i>
                             <div>
                                 <h4>Valores</h4>
                                 <p>Compromiso, respeto y trabajo en equipo</p>
                             </div>
                         </div>
                         <div class="feature-box">
-                            <i class="fas fa-trophy"></i>
+                            <i class="ic"><svg aria-hidden="true"><use href="#i-trophy"/></svg></i>
                             <div>
                                 <h4>Excelencia</h4>
                                 <p>Buscamos ser mejores cada día</p>
                             </div>
                         </div>
                         <div class="feature-box">
-                            <i class="fas fa-users"></i>
+                            <i class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></i>
                             <div>
                                 <h4>Comunidad</h4>
                                 <p>Unidos como una gran familia</p>
                             </div>
                         </div>
                         <div class="feature-box">
-                            <i class="fas fa-star"></i>
+                            <i class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></i>
                             <div>
                                 <h4>Pasión</h4>
                                 <p>Amor genuino por el fútbol</p>
@@ -1321,7 +1379,7 @@
                 <p>Momentos inolvidables de nuestra historia</p>
             </div>
             <div id="galleryAlbums"></div>
-            <p class="video-empty" id="galleryEmpty" hidden><i class="fas fa-camera"></i> Pronto subiremos nuevas fotos.</p>
+            <p class="video-empty" id="galleryEmpty" hidden><i class="ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></i> Pronto subiremos nuevas fotos.</p>
             <div class="gallery-links" id="galleryLinks"></div>
         </div>
     </section>
@@ -1334,15 +1392,28 @@
                 <div class="divider"></div>
                 <p>Goles, resúmenes y momentos del club</p>
             </div>
-            <div class="video-player fade-in" id="videoPlayer" hidden></div>
+            <div class="video-player" id="videoPlayer" hidden></div>
             <div class="video-grid" id="videoGrid"></div>
             <p class="video-empty" id="videoEmpty" hidden>
-                <i class="fab fa-youtube"></i> Pronto subiremos nuevos videos.
+                <i class="ic"><svg aria-hidden="true"><use href="#i-youtube"/></svg></i> Pronto subiremos nuevos videos.
             </p>
         </div>
     </section>
 
     <!-- Contact Section -->
+    <!-- Auspiciadores (auspiciadores.json; oculta si está vacío) -->
+    <section class="sponsors" id="auspiciadores" hidden>
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Auspiciadores</h2>
+                <div class="divider"></div>
+                <p>Gracias a quienes apoyan al club</p>
+            </div>
+            <div class="sponsor-grid" id="sponsorGrid"></div>
+            <p class="sponsor-cta"><a href="#contacto">¿Quieres auspiciar al club? Escríbenos</a></p>
+        </div>
+    </section>
+
     <section class="contact" id="contacto">
         <div class="container">
             <div class="section-header fade-in">
@@ -1351,35 +1422,36 @@
                 <p>¿Quieres unirte al equipo o ser patrocinador? ¡Escríbenos!</p>
             </div>
             <div class="contact-grid">
-                <div class="contact-info fade-in">
+                <div class="contact-info">
                     <h3>Información de Contacto</h3>
                     <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-map-marker-alt"/></svg></i>
                         <div>
                             <h4>Dirección</h4>
                             <p>Cancha Municipal Tranque Vergara, Barrio Tranque Vergara</p>
+                            <a class="map-link" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Cancha%20Tranque%20Vergara%2C%20Forestal%2C%20Vi%C3%B1a%20del%20Mar" target="_blank" rel="noopener"><i class="ic"><svg aria-hidden="true"><use href="#i-route"/></svg></i> Cómo llegar</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fab fa-whatsapp"></i>
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></i>
                         <div>
                             <h4>WhatsApp</h4>
                             <p><a href="https://wa.me/56929879393" target="_blank" rel="noopener">+56 9 2987 9393</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-clock"></i>
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></i>
                         <div>
                             <h4>Horario de Entrenamiento</h4>
                             <p>Lunes, Miércoles y Viernes: 19:00 - 21:00 hrs</p>
                         </div>
                     </div>
                     <div class="footer-social" style="margin-top:2rem">
-                        <a href="https://www.facebook.com/cdtranque.vergara" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/cdtranquevergara_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/cdtranque.vergara" target="_blank" rel="noopener" aria-label="Facebook"><i class="ic"><svg aria-hidden="true"><use href="#i-facebook-f"/></svg></i></a>
+                        <a href="https://www.instagram.com/cdtranquevergara_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ic"><svg aria-hidden="true"><use href="#i-instagram"/></svg></i></a>
                     </div>
                 </div>
-                <div class="contact-form fade-in">
+                <div class="contact-form">
                     <form onsubmit="sendToWhatsApp(event)">
                         <div class="form-group">
                             <label for="name">Nombre Completo</label>
@@ -1400,7 +1472,7 @@
                             <textarea id="message" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
-                            <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                            <i class="ic"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></i> Enviar por WhatsApp
                         </button>
                     </form>
                 </div>
@@ -1418,8 +1490,8 @@
                         <h3>CD Tranque Vergara</h3>
                         <p>Más que un club de fútbol, somos una familia unida por la pasión del deporte. Desde nuestro barrio al corazón de la comunidad.</p>
                         <div class="footer-social">
-                            <a href="https://www.facebook.com/cdtranque.vergara" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/cdtranquevergara_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/cdtranque.vergara" target="_blank" rel="noopener" aria-label="Facebook"><i class="ic"><svg aria-hidden="true"><use href="#i-facebook-f"/></svg></i></a>
+                        <a href="https://www.instagram.com/cdtranquevergara_oficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ic"><svg aria-hidden="true"><use href="#i-instagram"/></svg></i></a>
                         </div>
                     </div>
                 </div>
@@ -1437,17 +1509,22 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 CD Tranque Vergara. Todos los derechos reservados. Hecho con <i class="fas fa-heart" style="color:var(--accent-red)"></i> para el fútbol amateur.</p>
+                <p>© 2026 CD Tranque Vergara. Todos los derechos reservados. Hecho con <i class="ic" style="color:var(--accent-red)"><svg aria-hidden="true"><use href="#i-heart"/></svg></i> para el fútbol amateur.</p>
             </div>
         </div>
     </footer>
 
+    <!-- Botón flotante de WhatsApp -->
+    <a class="wa-float" id="waFloat" href="https://wa.me/56929879393?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20club%20CD%20Tranque%20Vergara" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <i class="ic"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></i>
+    </a>
+
     <!-- Lightbox (fotos y videos) -->
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visor de fotos">
         <div><div class="lightbox-media" id="lbMedia"></div><p class="lightbox-caption" id="lbCaption"></p></div>
-        <button class="lb-close" id="lbClose" aria-label="Cerrar"><i class="fas fa-times"></i></button>
-        <button class="lb-prev" id="lbPrev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
-        <button class="lb-next" id="lbNext" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        <button class="lb-close" id="lbClose" aria-label="Cerrar"><i class="ic"><svg aria-hidden="true"><use href="#i-times"/></svg></i></button>
+        <button class="lb-prev" id="lbPrev" aria-label="Anterior"><i class="ic"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg></i></button>
+        <button class="lb-next" id="lbNext" aria-label="Siguiente"><i class="ic"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></i></button>
     </div>
 
     <!-- Notification Toast -->
@@ -1458,13 +1535,15 @@
         const navLinks = document.getElementById('navLinks');
         const mobileOverlay = document.getElementById('mobileOverlay');
         const menuIcon = document.getElementById('menuIcon');
+        const menuBtn = document.getElementById('menuBtn');
         let menuOpen = false;
 
         function toggleMenu() {
             menuOpen = !menuOpen;
             navLinks.classList.toggle('active', menuOpen);
             mobileOverlay.classList.toggle('active', menuOpen);
-            menuIcon.className = menuOpen ? 'fas fa-times' : 'fas fa-bars';
+            menuIcon.querySelector('use').setAttribute('href', menuOpen ? '#i-times' : '#i-bars');
+            menuBtn.setAttribute('aria-expanded', menuOpen);
             document.body.style.overflow = menuOpen ? 'hidden' : '';
         }
 
@@ -1559,8 +1638,7 @@
         const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const isVideo = src => /\.(mp4|webm|mov)$/i.test(src);
         const asItem = (x, alt) => typeof x === 'string' ? { src: x, alt } : { src: x.src, alt: x.alt || alt };
-        const reveal = el => { el.classList.add('fade-in'); observer.observe(el); };
-
+        
         // ========== LIGHTBOX ==========
         const lb = { el: document.getElementById('lightbox'), items: [], i: 0, last: null };
         function lbShow() {
@@ -1607,6 +1685,35 @@
             if (b) openLightbox(lbGroups[b.dataset.group], +b.dataset.index);
         });
 
+        // ========== AÑOS DE HISTORIA (fundación 14-02-1957) ==========
+        (function () {
+            const hoy = new Date(), f = new Date(1957, 1, 14);
+            let a = hoy.getFullYear() - f.getFullYear();
+            if (hoy < new Date(hoy.getFullYear(), 1, 14)) a--;
+            document.getElementById('aniosHistoria').textContent = a;
+        })();
+
+        // ========== HISTORIA: LEER MÁS ==========
+        document.querySelector('.read-more').addEventListener('click', function () {
+            const more = document.getElementById('historiaMas');
+            const open = more.hidden;
+            more.hidden = !open;
+            this.setAttribute('aria-expanded', open);
+            this.querySelector('span').textContent = open ? 'Ver menos' : 'Leer la historia completa';
+            if (!open) this.closest('.about-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // ========== WHATSAPP ==========
+        const WA_NUMBER = '56929879393';
+        const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        const icon = n => `<i class="ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></i>`;
+        // El botón flotante se oculta en Contacto (ya está el formulario) y con el visor abierto
+        (function () {
+            const fab = document.getElementById('waFloat');
+            new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0.15 })
+                .observe(document.getElementById('contacto'));
+        })();
+
         // ========== DIVISIONES (collage) ==========
         async function loadDivisiones() {
             const grid = document.getElementById('divisionGrid');
@@ -1624,12 +1731,15 @@
                 const collage = shown.length
                     ? `<div class="collage" data-n="${shown.length}">${cells}</div>`
                     : `<div class="collage collage-empty"><div><img src="media/logo.jpg" alt=""><span>Fotos próximamente</span></div></div>`;
-                const badge = d.jugadores ? `<span class="division-badge">${esc(d.jugadores)} jugadores</span>` : '';
+                const meta = [d.descripcion, d.jugadores && `${d.jugadores} jugadores`, d.horario].filter(Boolean).map(esc).join(' · ');
+                const cta = waLink(`Hola, quiero información para inscribir a un jugador en la división ${d.nombre} de CD Tranque Vergara.`);
                 return `<article class="division-card">${collage}
-                    <div class="division-info"><div><h3>${esc(d.nombre)}</h3>${d.descripcion ? `<p>${esc(d.descripcion)}</p>` : ''}</div>${badge}</div>
+                    <div class="division-info">
+                        <div><h3>${esc(d.nombre)}</h3>${meta ? `<p class="division-meta">${meta}</p>` : ''}</div>
+                        <a class="division-cta" href="${esc(cta)}" target="_blank" rel="noopener" aria-label="Inscribir en ${esc(d.nombre)} por WhatsApp">${icon('whatsapp')} Inscribir</a>
+                    </div>
                 </article>`;
             }).join('');
-            grid.querySelectorAll('.division-card').forEach(reveal);
         }
 
         // ========== CALENDARIO (se muestra solo si "mostrar": true) ==========
@@ -1638,7 +1748,7 @@
             if (!cal.mostrar) return;
             document.querySelectorAll('[data-calendario], #calendario').forEach(el => el.hidden = false);
             if (cal.temporada) document.getElementById('calTemporada').textContent = `No te pierdas ningún encuentro de la ${cal.temporada}`;
-            const team = n => `<div class="team-logo-placeholder"><i class="fas fa-shield-alt"></i></div><h4>${esc(n)}</h4>`;
+            const team = n => `<div class="team-logo-placeholder"><i class="ic"><svg aria-hidden="true"><use href="#i-shield-alt"/></svg></i></div><h4>${esc(n)}</h4>`;
             document.getElementById('matchList').innerHTML = (cal.partidos || []).map(m => `
                 <div class="match-card">
                     <div class="match-team home">${team(m.local)}</div>
@@ -1648,9 +1758,9 @@
                     </div>
                     <div class="match-team away">${team(m.visita)}</div>
                     <div class="match-info">
-                        <span><i class="fas fa-calendar"></i> ${esc(m.fecha)}</span>
-                        ${m.hora ? `<span><i class="fas fa-clock"></i> ${esc(m.hora)}</span>` : ''}
-                        ${m.lugar ? `<span><i class="fas fa-map-marker-alt"></i> ${esc(m.lugar)}</span>` : ''}
+                        <span><i class="ic"><svg aria-hidden="true"><use href="#i-calendar"/></svg></i> ${esc(m.fecha)}</span>
+                        ${m.hora ? `<span><i class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></i> ${esc(m.hora)}</span>` : ''}
+                        ${m.lugar ? `<span><i class="ic"><svg aria-hidden="true"><use href="#i-map-marker-alt"/></svg></i> ${esc(m.lugar)}</span>` : ''}
                     </div>
                 </div>`).join('');
         }
@@ -1666,14 +1776,13 @@
                     <div class="album-grid">${items.map((f, i) => `
                         <button data-group="alb${k}" data-index="${i}" aria-label="Ampliar ${isVideo(f.src) ? 'video' : 'foto'} ${i + 1}">
                             ${isVideo(f.src)
-                                ? `<video src="${esc(f.src)}#t=0.5" preload="metadata" muted playsinline></video><i class="fas fa-play play"></i>`
+                                ? `<video src="${esc(f.src)}#t=0.5" preload="metadata" muted playsinline></video><i class="ic play"><svg aria-hidden="true"><use href="#i-play"/></svg></i>`
                                 : `<img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy">`}
                         </button>`).join('')}</div></div>`;
             }).join('');
-            document.querySelectorAll('#galleryAlbums .album').forEach(reveal);
             document.getElementById('galleryLinks').innerHTML = (data.enlaces || [])
                 .filter(l => /^https:\/\//.test(l.url))
-                .map(l => `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener"><i class="fas fa-images"></i> ${esc(l.titulo)}</a>`).join('');
+                .map(l => `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('images')} ${esc(l.titulo)}</a>`).join('');
             document.getElementById('galleryEmpty').hidden = albums.length || (data.enlaces || []).length;
         }
 
@@ -1704,7 +1813,7 @@
                 <button class="video-card" data-id="${v.id}" aria-label="Reproducir: ${esc(v.titulo)}">
                     <div class="video-thumb">
                         <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
-                        <i class="fas fa-play"></i>
+                        <i class="ic"><svg aria-hidden="true"><use href="#i-play"/></svg></i>
                     </div>
                     ${v.titulo ? `<h4>${esc(v.titulo)}</h4>` : ''}
                 </button>`).join('');
@@ -1719,7 +1828,8 @@
         (function () {
             const v = document.getElementById('heroFlag');
             const webkitApple = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent);
-            if (webkitApple || !v.canPlayType('video/webm; codecs="vp9"')) {
+            const ahorro = navigator.connection && navigator.connection.saveData;
+            if (webkitApple || ahorro || !v.canPlayType('video/webm; codecs="vp9"')) {
                 const img = new Image();
                 img.src = v.poster; img.alt = 'Bandera del club'; img.width = 480; img.height = 480;
                 img.style.cssText = 'max-width:min(400px,80vw);width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.3))';
@@ -1727,7 +1837,21 @@
             }
         })();
 
+        // ========== AUSPICIADORES ==========
+        async function loadAuspiciadores() {
+            const list = (await getJSON('auspiciadores.json', [])).filter(a => a && a.nombre);
+            if (!list.length) return;
+            document.getElementById('sponsorGrid').innerHTML = list.map(a => {
+                const inner = a.logo ? `<img src="${esc(a.logo)}" alt="${esc(a.nombre)}" loading="lazy">` : esc(a.nombre);
+                return /^https:\/\//.test(a.url || '')
+                    ? `<a class="sponsor" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>`
+                    : `<div class="sponsor">${inner}</div>`;
+            }).join('');
+            document.getElementById('auspiciadores').hidden = false;
+        }
+
         loadDivisiones();
+        loadAuspiciadores();
         loadCalendario();
         loadGaleria();
         loadVideos();
@@ -1735,7 +1859,6 @@
         // ========== CONTACTO POR WHATSAPP ==========
         function sendToWhatsApp(event) {
             event.preventDefault();
-            const phoneNumber = '56929879393'; // formato internacional, solo dígitos
             const name = document.getElementById('name').value.trim();
             const subject = document.getElementById('subject');
             const message = document.getElementById('message').value.trim();
@@ -1743,7 +1866,7 @@
                          `Nombre: ${name}\n` +
                          `Asunto: ${subject.options[subject.selectedIndex].text}\n` +
                          `Mensaje: ${message}`;
-            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+            window.open(waLink(text), '_blank', 'noopener');
         }
     </script>
     
