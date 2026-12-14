@@ -1,8 +1,6 @@
 [
   {
     "nombre": "Escuelita",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": [
       {
         "src": "media/escuelita.webp",
@@ -12,32 +10,22 @@
   },
   {
     "nombre": "4ta Infantil",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": []
   },
   {
     "nombre": "3era Infantil",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": []
   },
   {
     "nombre": "2da Infantil",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": []
   },
   {
     "nombre": "1era Infantil",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": []
   },
   {
     "nombre": "Juveniles",
-    "descripcion": "",
-    "jugadores": "",
     "fotos": []
   }
 ]

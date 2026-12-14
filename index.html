@@ -683,10 +683,6 @@
         }
         .division-info h3 { color: var(--primary-text); font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
         .division-info p { color: var(--gray); font-size: .85rem; }
-        .division-badge {
-            background: var(--accent-red); color: var(--white); border-radius: 99px;
-            padding: .3rem .8rem; font: 700 .8rem 'Montserrat', sans-serif; white-space: nowrap;
-        }
 
         /* ========== SCHEDULE SECTION ========== */
         .schedule {
@@ -883,7 +879,6 @@
         .sponsor-cta a { display: inline-block; padding: .75rem .5rem; color: var(--primary-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
         /* ========== DIVISIONES: INSCRIPCIÓN ========== */
-        .division-meta { color: var(--gray); font-size: .85rem; margin-top: .15rem; }
         .division-cta {
             display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .55rem 1rem;
             border-radius: 99px; background: #25d366; color: #073b1c; font: 700 .85rem 'Montserrat', sans-serif;
@@ -1428,8 +1423,8 @@
                         <i class="ic"><svg aria-hidden="true"><use href="#i-map-marker-alt"/></svg></i>
                         <div>
                             <h4>Dirección</h4>
-                            <p>Cancha Municipal Tranque Vergara, Barrio Tranque Vergara</p>
-                            <a class="map-link" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Cancha%20Tranque%20Vergara%2C%20Forestal%2C%20Vi%C3%B1a%20del%20Mar" target="_blank" rel="noopener"><i class="ic"><svg aria-hidden="true"><use href="#i-route"/></svg></i> Cómo llegar</a>
+                            <p>Calle Unión 65, Paradero 6, Forestal Alto, Viña del Mar</p>
+                            <a class="map-link" id="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Uni%C3%B3n%2065%2C%20Forestal%20Alto%2C%20Vi%C3%B1a%20del%20Mar%2C%20Chile" target="_blank" rel="noopener"><i class="ic"><svg aria-hidden="true"><use href="#i-route"/></svg></i> Cómo llegar</a>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -1731,11 +1726,10 @@
                 const collage = shown.length
                     ? `<div class="collage" data-n="${shown.length}">${cells}</div>`
                     : `<div class="collage collage-empty"><div><img src="media/logo.jpg" alt=""><span>Fotos próximamente</span></div></div>`;
-                const meta = [d.descripcion, d.jugadores && `${d.jugadores} jugadores`, d.horario].filter(Boolean).map(esc).join(' · ');
                 const cta = waLink(`Hola, quiero información para inscribir a un jugador en la división ${d.nombre} de CD Tranque Vergara.`);
                 return `<article class="division-card">${collage}
                     <div class="division-info">
-                        <div><h3>${esc(d.nombre)}</h3>${meta ? `<p class="division-meta">${meta}</p>` : ''}</div>
+                        <h3>${esc(d.nombre)}</h3>
                         <a class="division-cta" href="${esc(cta)}" target="_blank" rel="noopener" aria-label="Inscribir en ${esc(d.nombre)} por WhatsApp">${icon('whatsapp')} Inscribir</a>
                     </div>
                 </article>`;
