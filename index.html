@@ -793,6 +793,13 @@
             letter-spacing: 2px;
         }
 
+        .match-div {
+            display: inline-block; margin-bottom: .4rem; padding: .2rem .7rem; border-radius: 99px;
+            background: var(--accent-red); color: #fff; font: 700 .75rem 'Montserrat', sans-serif; letter-spacing: .03em; white-space: nowrap;
+        }
+        .team-logo-club { background: #fff !important; overflow: hidden; }
+        .team-logo-club img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
         .match-info {
             grid-column: 1 / -1;
             display: flex;
@@ -1975,12 +1982,15 @@
             const cal = await getJSON('calendario.json', { mostrar: false, partidos: [] });
             if (!cal.mostrar) return;
             document.querySelectorAll('[data-calendario], #calendario').forEach(el => el.hidden = false);
-            if (cal.temporada) document.getElementById('calTemporada').textContent = `No te pierdas ningún encuentro de la ${cal.temporada}`;
-            const team = n => `<div class="team-logo-placeholder"><i class="ic"><svg aria-hidden="true"><use href="#i-shield-alt"/></svg></i></div><h4>${esc(n)}</h4>`;
+            if (cal.temporada) document.getElementById('calTemporada').textContent = cal.temporada;
+            const team = n => (/tranque vergara/i.test(n)
+                ? `<div class="team-logo-placeholder team-logo-club"><img src="media/logo.jpg" alt="" width="60" height="60" loading="lazy"></div>`
+                : `<div class="team-logo-placeholder"><i class="ic"><svg aria-hidden="true"><use href="#i-shield-alt"/></svg></i></div>`) + `<h4>${esc(n)}</h4>`;
             document.getElementById('matchList').innerHTML = (cal.partidos || []).map(m => `
                 <div class="match-card">
                     <div class="match-team home">${team(m.local)}</div>
                     <div class="match-score">
+                        ${m.division ? `<div class="match-div">${esc(m.division)}</div>` : ''}
                         <div class="vs">${esc(m.marcador ? 'Resultado Final' : 'Próximo Partido')}</div>
                         <div class="score">${esc(m.marcador || 'VS')}</div>
                     </div>

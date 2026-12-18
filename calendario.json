@@ -1,30 +1,33 @@
 {
-  "mostrar": false,
-  "temporada": "temporada 2026",
+  "mostrar": true,
+  "temporada": "Campeonato de Clausura · Viernes 18 de diciembre · Cancha El Complejo",
   "partidos": [
     {
+      "division": "Juvenil",
       "local": "CD Tranque Vergara",
-      "visita": "Deportivo Norte",
-      "fecha": "Sábado 15 de mayo",
-      "hora": "16:00 hrs",
-      "lugar": "Estadio Municipal",
+      "visita": "Libertad",
+      "fecha": "Viernes 18 de diciembre",
+      "hora": "20:00 hrs",
+      "lugar": "Cancha El Complejo",
       "marcador": ""
     },
     {
-      "local": "Atlético Sur",
-      "visita": "CD Tranque Vergara",
-      "fecha": "Domingo 8 de mayo",
-      "hora": "15:00 hrs",
-      "lugar": "Cancha Atlético Sur",
-      "marcador": "2 - 1"
+      "division": "Senior 42",
+      "local": "CD Tranque Vergara",
+      "visita": "Libertad",
+      "fecha": "Viernes 18 de diciembre",
+      "hora": "21:10 hrs",
+      "lugar": "Cancha El Complejo",
+      "marcador": ""
     },
     {
+      "division": "2da Adulto",
       "local": "CD Tranque Vergara",
-      "visita": "Unión Central",
-      "fecha": "Domingo 1 de mayo",
-      "hora": "16:30 hrs",
-      "lugar": "Estadio Municipal",
-      "marcador": "3 - 3"
+      "visita": "Libertad",
+      "fecha": "Viernes 18 de diciembre",
+      "hora": "22:20 hrs",
+      "lugar": "Cancha El Complejo",
+      "marcador": ""
     }
   ]
 }
