@@ -22,10 +22,20 @@
   },
   {
     "nombre": "1era Infantil",
-    "fotos": []
+    "fotos": [
+      {
+        "src": "media/divisiones/1era-infantil-1.webp",
+        "alt": "Equipo 1era Infantil de CD Tranque Vergara"
+      }
+    ]
   },
   {
     "nombre": "Juveniles",
-    "fotos": []
+    "fotos": [
+      {
+        "src": "media/divisiones/juveniles-1.webp",
+        "alt": "Equipo Juvenil de CD Tranque Vergara"
+      }
+    ]
   }
 ]
