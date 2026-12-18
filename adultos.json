@@ -26,7 +26,12 @@
   },
   {
     "nombre": "Senior 42 (Viejos Crack)",
-    "fotos": []
+    "fotos": [
+      {
+        "src": "media/divisiones/senior-42-1.webp",
+        "alt": "Equipo Senior 42 (Viejos Crack) de CD Tranque Vergara"
+      }
+    ]
   },
   {
     "nombre": "Super 50",
