@@ -1,10 +1,12 @@
 {
-  "activo": false,
+  "activo": true,
   "firebase": {
-    "apiKey": "",
-    "authDomain": "",
-    "databaseURL": "",
-    "projectId": "",
-    "appId": ""
+    "apiKey": "AIzaSyArItEmxedW3s9Kpl6LW09rBNx517st_GI",
+    "authDomain": "tranque-vergara.firebaseapp.com",
+    "databaseURL": "https://tranque-vergara-default-rtdb.firebaseio.com",
+    "projectId": "tranque-vergara",
+    "storageBucket": "tranque-vergara.firebasestorage.app",
+    "messagingSenderId": "713712257717",
+    "appId": "1:713712257717:web:23e3053c437f1e1db0ccfc"
   }
 }
