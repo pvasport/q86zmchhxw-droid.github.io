@@ -1,7 +1,12 @@
 [
   {
     "nombre": "4ta Adulta",
-    "fotos": []
+    "fotos": [
+      {
+        "src": "media/divisiones/4ta-adulta-1.webp",
+        "alt": "Equipo 4ta Adulta de CD Tranque Vergara"
+      }
+    ]
   },
   {
     "nombre": "3era Adulta",
