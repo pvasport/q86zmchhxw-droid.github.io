@@ -20,11 +20,16 @@
     "fotos": []
   },
   {
-    "nombre": "Senior 42",
+    "nombre": "Senior 42 (Viejos Crack)",
     "fotos": []
   },
   {
-    "nombre": "Viejos Crack",
-    "fotos": []
+    "nombre": "Super 50",
+    "fotos": [
+      {
+        "src": "media/divisiones/super-50-1.webp",
+        "alt": "Equipo Super 50 de CD Tranque Vergara"
+      }
+    ]
   }
 ]
