@@ -1,0 +1,10 @@
+{
+  "activo": false,
+  "firebase": {
+    "apiKey": "",
+    "authDomain": "",
+    "databaseURL": "",
+    "projectId": "",
+    "appId": ""
+  }
+}
