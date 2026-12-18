@@ -1397,9 +1397,7 @@
                 </div>
             </div>
             <div class="hero-logo">
-                <video id="heroFlag" autoplay loop muted playsinline poster="media/bandera.webp" width="480" height="480" aria-label="Bandera del club">
-                    <source src="media/bandera.webm" type="video/webm">
-                </video>
+                <video id="heroFlag" loop muted playsinline preload="none" poster="media/bandera.webp" width="480" height="480" aria-label="Bandera del club"></video>
             </div>
         </div>
         <div class="hero-stats">
@@ -2038,18 +2036,26 @@
             });
         }
 
-        // ========== BANDERA DEL HERO ==========
-        // Safari/iPhone no muestran WebM con transparencia: se deja la imagen fija (poster).
+        // ========== BANDERA DEL HERO (siempre en movimiento) ==========
+        // Chrome/Firefox/Android: video WebM con transparencia.
+        // Safari/iPhone (no muestran WebM transparente): WebP animado con transparencia.
+        // Mientras carga se ve la imagen fija, así la portada aparece al instante.
         (function () {
             const v = document.getElementById('heroFlag');
             const webkitApple = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent);
-            const ahorro = navigator.connection && navigator.connection.saveData;
-            if (webkitApple || ahorro || !v.canPlayType('video/webm; codecs="vp9"')) {
-                const img = new Image();
-                img.src = v.poster; img.alt = 'Bandera del club'; img.width = 480; img.height = 480;
-                img.style.cssText = 'max-width:min(400px,80vw);width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.3))';
-                v.replaceWith(img);
+            if (!webkitApple && v.canPlayType('video/webm; codecs="vp9"')) {
+                v.src = 'media/bandera.webm';
+                v.autoplay = true;
+                v.play().catch(() => {});
+                return;
             }
+            const img = new Image();
+            img.src = v.poster; img.alt = 'Bandera del club'; img.width = 480; img.height = 480;
+            img.style.cssText = 'max-width:min(400px,80vw);width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.3))';
+            v.replaceWith(img);
+            const anim = new Image();
+            anim.onload = () => { img.src = anim.src; };
+            anim.src = 'media/bandera-animada.webp';
         })();
 
         // ========== AUSPICIADORES ==========
