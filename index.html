@@ -1043,6 +1043,29 @@
         .aviso button { position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #fff; width: 44px; height: 44px; cursor: pointer; font-size: 1rem; }
         .con-aviso .hero { padding-top: calc(80px + 2.4rem); }
 
+        /* ========== VIDEOS DEL CLUB (carrusel) ========== */
+        .vcar { position: relative; max-width: 960px; margin: 0 auto clamp(1.5rem, 4vw, 2.5rem); }
+        .vcar-track {
+            display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 1rem;
+            scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 16px;
+        }
+        .vcar-track::-webkit-scrollbar { display: none; }
+        .vcar-track:focus-visible { outline: 3px solid var(--accent-red); outline-offset: 3px; }
+        .vcar-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: center; }
+        .vcar-slide video {
+            width: 100%; aspect-ratio: 16/9; display: block; border-radius: 16px; background: var(--navy);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); object-fit: contain;
+        }
+        .vcar-slide figcaption { text-align: center; color: var(--gray); font-size: .9rem; margin-top: .6rem; }
+        .vcar .car-nav { top: calc(50% - 1.2rem); z-index: 2; }
+        .vcar .car-prev { left: .6rem; } .vcar .car-next { right: .6rem; }
+        .vcar .car-count { top: .7rem; right: auto; left: .7rem; z-index: 2; }
+        .vcar-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .4rem; }
+        .vcar-dots button { all: unset; cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; }
+        .vcar-dots button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--light-gray); transition: background .2s, transform .2s; }
+        .vcar-dots button.on::before { background: var(--accent-red); transform: scale(1.3); }
+        .vcar-dots button:focus-visible { outline: 2px solid var(--accent-red); border-radius: 50%; }
+
         /* ========== VIDEOS SECTION ========== */
         .videos { background: var(--white); }
         .video-player {
@@ -1586,6 +1609,7 @@
                 <div class="divider"></div>
                 <p>Goles, resúmenes y momentos del club</p>
             </div>
+            <div class="vcar" id="videoCarousel" hidden></div>
             <div class="video-player" id="videoPlayer" hidden></div>
             <div class="video-grid" id="videoGrid"></div>
             <p class="video-empty" id="videoEmpty" hidden>
@@ -2040,13 +2064,64 @@
             window.scrollTo({ top, behavior: 'smooth' });
         }
 
+        // Videos propios del club (archivo .mp4 en media/videos) en carrusel
+        function renderVideoCarousel(list) {
+            const box = document.getElementById('videoCarousel');
+            if (!list.length) return;
+            const many = list.length > 1;
+            box.innerHTML = `
+                <div class="vcar-track" tabindex="0" aria-label="Videos del club">${list.map((v, i) => `
+                    <figure class="vcar-slide">
+                        <video controls playsinline preload="none" ${v.poster ? `poster="${esc(v.poster)}"` : ''} aria-label="${esc(v.titulo || 'Video ' + (i + 1))}">
+                            <source src="${esc(v.archivo)}" type="video/mp4">
+                        </video>
+                        ${v.titulo ? `<figcaption>${esc(v.titulo)}</figcaption>` : ''}
+                    </figure>`).join('')}</div>
+                ${many ? `<button class="car-nav car-prev" type="button" aria-label="Video anterior">${icon('chevron-left')}</button>
+                <button class="car-nav car-next" type="button" aria-label="Video siguiente">${icon('chevron-right')}</button>
+                <span class="car-count">1 / ${list.length}</span>
+                <div class="vcar-dots">${list.map((_, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Ir al video ${i + 1}"></button>`).join('')}</div>` : ''}`;
+            box.hidden = false;
+            if (!many) return;
+            const track = box.querySelector('.vcar-track'), n = list.length;
+            const dots = box.querySelectorAll('.vcar-dots button'), count = box.querySelector('.car-count');
+            const step = () => track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+            const cur = () => Math.round(track.scrollLeft / step());
+            const go = i => track.scrollTo({ left: ((i + n) % n) * step() });
+            box.querySelector('.car-prev').onclick = () => go(cur() - 1);
+            box.querySelector('.car-next').onclick = () => go(cur() + 1);
+            dots.forEach((d, i) => d.onclick = () => go(i));
+            track.addEventListener('keydown', e => {
+                if (e.target.tagName === 'VIDEO') return;
+                if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+            });
+            let t;
+            track.addEventListener('scroll', () => {
+                clearTimeout(t);
+                t = setTimeout(() => {
+                    const i = cur();
+                    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+                    count.textContent = `${i + 1} / ${n}`;
+                    // al cambiar de video, pausa los que no están a la vista
+                    track.querySelectorAll('video').forEach((v, k) => { if (k !== i && !v.paused) v.pause(); });
+                }, 80);
+            }, { passive: true });
+            // solo un video sonando a la vez
+            track.addEventListener('play', e => track.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+        }
+
         async function loadVideos() {
             const grid = document.getElementById('videoGrid');
             const list = await getJSON('videos.json', []);
-            const videos = (Array.isArray(list) ? list : [])
+            const all = Array.isArray(list) ? list : [];
+            const propios = all.filter(v => v && /^media\/videos\/[\w.-]+\.mp4$/.test(v.archivo || ''));
+            renderVideoCarousel(propios);
+            const videos = all
+                .filter(v => v && !v.archivo)
                 .map(v => ({ id: youtubeId(v.url || v.id), titulo: v.titulo || '' }))
                 .filter(v => v.id);
-            if (!videos.length) { document.getElementById('videoEmpty').hidden = false; return; }
+            if (!videos.length) { if (!propios.length) document.getElementById('videoEmpty').hidden = false; return; }
             grid.innerHTML = videos.map(v => `
                 <button class="video-card" data-id="${v.id}" aria-label="Reproducir: ${esc(v.titulo)}">
                     <div class="video-thumb">

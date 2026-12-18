@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "titulo": "Semillero en cancha · 28 de marzo 2026",
+    "archivo": "media/videos/semillero-1.mp4",
+    "poster": "media/videos/semillero-1.jpg"
+  },
+  {
+    "titulo": "Semillero en cancha · 28 de marzo 2026",
+    "archivo": "media/videos/semillero-2.mp4",
+    "poster": "media/videos/semillero-2.jpg"
+  },
+  {
+    "titulo": "Semillero en cancha · 28 de marzo 2026",
+    "archivo": "media/videos/semillero-3.mp4",
+    "poster": "media/videos/semillero-3.jpg"
+  },
+  {
+    "titulo": "Semillero en cancha · 28 de marzo 2026",
+    "archivo": "media/videos/semillero-4.mp4",
+    "poster": "media/videos/semillero-4.jpg"
+  },
+  {
+    "titulo": "Semillero en cancha · 28 de marzo 2026",
+    "archivo": "media/videos/semillero-5.mp4",
+    "poster": "media/videos/semillero-5.jpg"
+  }
+]
