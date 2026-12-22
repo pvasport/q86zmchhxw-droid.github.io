@@ -1,33 +1,16 @@
 {
   "mostrar": true,
-  "temporada": "Campeonato de Clausura · Viernes 18 de diciembre · Cancha El Complejo",
-  "partidos": [
+  "jornadas": [
     {
-      "division": "Juvenil",
-      "local": "CD Tranque Vergara",
-      "visita": "Libertad",
-      "fecha": "Viernes 18 de diciembre",
-      "hora": "20:00 hrs",
+      "campeonato": "Campeonato de Clausura",
+      "fecha": "2026-12-18",
       "lugar": "Cancha El Complejo",
-      "marcador": ""
-    },
-    {
-      "division": "Senior 42",
-      "local": "CD Tranque Vergara",
-      "visita": "Libertad",
-      "fecha": "Viernes 18 de diciembre",
-      "hora": "21:10 hrs",
-      "lugar": "Cancha El Complejo",
-      "marcador": ""
-    },
-    {
-      "division": "2da Adulto",
-      "local": "CD Tranque Vergara",
-      "visita": "Libertad",
-      "fecha": "Viernes 18 de diciembre",
-      "hora": "22:20 hrs",
-      "lugar": "Cancha El Complejo",
-      "marcador": ""
+      "rival": "Libertad",
+      "partidos": [
+        { "hora": "20:00", "division": "Juvenil", "rival": "Libertad", "visita": false, "gf": "", "gc": "" },
+        { "hora": "21:10", "division": "Senior 42", "rival": "Libertad", "visita": false, "gf": "", "gc": "" },
+        { "hora": "22:20", "division": "2da Adulto", "rival": "Libertad", "visita": false, "gf": "", "gc": "" }
+      ]
     }
   ]
 }

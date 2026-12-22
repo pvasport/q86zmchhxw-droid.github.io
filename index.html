@@ -704,118 +704,40 @@
             color: rgba(255,255,255,0.8);
         }
 
-        .matches-container {
-            display: grid;
-            gap: clamp(1rem, 3vw, 1.5rem);
+        .jornada {
+            max-width: 860px; margin: 0 auto;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 16px; overflow: hidden;
         }
-
-        .match-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem);
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: clamp(1rem, 3vw, 2rem);
-            align-items: center;
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: all 0.3s;
-        }
-
-        .match-card:hover {
-            background: rgba(255,255,255,0.15);
-        }
-
-        @media (max-width: 768px) {
-            .match-card {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 1rem;
-            }
-        }
-
-        .match-team {
-            text-align: center;
-        }
-
-        .match-team.home {
-            text-align: right;
-        }
-
-        .match-team.away {
-            text-align: left;
-        }
-
-        @media (max-width: 768px) {
-            .match-team.home,
-            .match-team.away {
-                text-align: center;
-            }
-        }
-
-        .match-team h4 {
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
-            margin-bottom: 0.5rem;
-        }
-
-        .match-team .team-logo-placeholder {
-            width: clamp(45px, 10vw, 60px);
-            height: clamp(45px, 10vw, 60px);
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .match-team .team-logo-placeholder i {
-            font-size: clamp(1.1rem, 3vw, 1.5rem);
-        }
-
-        .match-score {
-            text-align: center;
-            min-width: min(100px, 20vw);
-        }
-
-        .match-score .score {
-            font-size: clamp(1.75rem, 5vw, 2.5rem);
-            font-weight: 900;
-            font-family: 'Montserrat', sans-serif;
-            color: var(--white);
-        }
-
-        .match-score .vs {
-            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
-            color: rgba(255,255,255,0.7);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .match-div {
-            display: inline-block; margin-bottom: .4rem; padding: .2rem .7rem; border-radius: 99px;
-            background: var(--accent-red); color: #fff; font: 700 .75rem 'Montserrat', sans-serif; letter-spacing: .03em; white-space: nowrap;
-        }
-        .team-logo-club { background: #fff !important; overflow: hidden; }
-        .team-logo-club img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
-        .match-info {
-            grid-column: 1 / -1;
-            display: flex;
-            justify-content: center;
-            gap: clamp(1rem, 3vw, 2rem);
-            margin-top: 0.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
-            color: rgba(255,255,255,0.8);
-            flex-wrap: wrap;
-        }
-
-        .match-info i {
-            color: var(--accent-red);
-            margin-right: 0.5rem;
+        .jornada + .jornada { margin-top: 1.5rem; }
+        .jornada-head { padding: clamp(1rem, 3vw, 1.4rem) clamp(1rem, 4vw, 1.75rem); border-bottom: 1px solid rgba(255,255,255,0.18); }
+        .jornada-head h3 { color: #fff; font-size: clamp(1.1rem, 3vw, 1.4rem); margin: 0 0 .5rem; }
+        .jornada-meta { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; font-size: clamp(.85rem, 2vw, .95rem); color: rgba(255,255,255,0.85); }
+        .jornada-meta .ic { color: var(--accent-red); margin-right: .4rem; }
+        .cal-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .cal-table th:nth-child(1) { width: 5rem; }
+        .cal-table th:nth-child(2) { width: 9.5rem; }
+        .cal-table th { font: 700 .72rem 'Montserrat', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-align: left; padding: .7rem clamp(.6rem, 2vw, 1rem); }
+        .cal-table td { padding: .85rem clamp(.6rem, 2vw, 1rem); border-top: 1px solid rgba(255,255,255,0.12); vertical-align: middle; }
+        .cal-table th:last-child, .cal-table td:last-child { text-align: center; width: 7.5rem; }
+        .cal-hora { font: 800 1rem 'Montserrat', sans-serif; color: #fff; white-space: nowrap; }
+        .cal-div { display: inline-block; padding: .2rem .65rem; border-radius: 99px; background: var(--accent-red); color: #fff; font: 700 .75rem 'Montserrat', sans-serif; white-space: nowrap; }
+        .cal-vs { font-weight: 600; }
+        .cal-vs b { color: #fff; font-weight: 800; }
+        .cal-vs small { display: block; font-size: .75rem; color: rgba(255,255,255,0.6); font-weight: 400; }
+        .cal-res { display: inline-block; min-width: 4.5rem; padding: .35rem .6rem; border-radius: 8px; font: 800 1.05rem 'Montserrat', sans-serif; background: rgba(255,255,255,0.15); color: #fff; }
+        .cal-res.gana { background: #16a34a; }
+        .cal-res.pierde { background: var(--accent-red); }
+        .cal-res.pend { background: transparent; border: 1px dashed rgba(255,255,255,0.35); font: 600 .75rem 'Open Sans', sans-serif; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+        @media (max-width: 600px) {
+            .cal-table thead { display: none; }
+            .cal-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "hora div res" "hora vs res"; column-gap: .75rem; row-gap: .3rem; align-items: center; padding: .8rem 1rem; border-top: 1px solid rgba(255,255,255,0.12); }
+            .cal-table td { padding: 0; border: 0; }
+            .cal-table td.cal-hora { grid-area: hora; width: auto; }
+            .cal-table td.cal-d { grid-area: div; }
+            .cal-table td.cal-p { grid-area: vs; font-size: .92rem; }
+            .cal-table td:last-child { grid-area: res; width: auto; }
+            .cal-res { min-width: 3.8rem; }
         }
 
         /* ========== GALLERY SECTION ========== */
@@ -1362,10 +1284,6 @@
             .btn:hover {
                 transform: none;
             }
-
-            .match-card:hover {
-                transform: none;
-            }
         }
 
         /* Print styles */
@@ -1583,9 +1501,9 @@
             <div class="section-header fade-in">
                 <h2>Calendario de Partidos</h2>
                 <div class="divider"></div>
-                <p id="calTemporada">No te pierdas ningún encuentro de esta temporada</p>
+                <p>No te pierdas ningún encuentro de la temporada</p>
             </div>
-            <div class="matches-container" id="matchList"></div>
+            <div id="matchList"></div>
         </div>
     </section>
 
@@ -2003,29 +1921,46 @@
             wireCarousels(grid);
         }
 
-        // ========== CALENDARIO (se muestra solo si "mostrar": true) ==========
+        // ========== CALENDARIO (se muestra solo si "mostrar": true; se edita en admin.html) ==========
+        function fechaLarga(f) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || '');
+            if (!m) return f || '';
+            const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+            return t.charAt(0).toUpperCase() + t.slice(1).replace(',', '');
+        }
         async function loadCalendario() {
-            const cal = await getJSON('calendario.json', { mostrar: false, partidos: [] });
-            if (!cal.mostrar) return;
+            const cal = await getJSON('calendario.json', { mostrar: false, jornadas: [] });
+            const jornadas = (cal.jornadas || []).filter(j => (j.partidos || []).length);
+            if (!cal.mostrar || !jornadas.length) return;
             document.querySelectorAll('[data-calendario], #calendario').forEach(el => el.hidden = false);
-            if (cal.temporada) document.getElementById('calTemporada').textContent = cal.temporada;
-            const team = n => (/tranque vergara/i.test(n)
-                ? `<div class="team-logo-placeholder team-logo-club"><img src="media/logo.jpg" alt="" width="60" height="60" loading="lazy"></div>`
-                : `<div class="team-logo-placeholder"><i class="ic"><svg aria-hidden="true"><use href="#i-shield-alt"/></svg></i></div>`) + `<h4>${esc(n)}</h4>`;
-            document.getElementById('matchList').innerHTML = (cal.partidos || []).map(m => `
-                <div class="match-card">
-                    <div class="match-team home">${team(m.local)}</div>
-                    <div class="match-score">
-                        ${m.division ? `<div class="match-div">${esc(m.division)}</div>` : ''}
-                        <div class="vs">${esc(m.marcador ? 'Resultado Final' : 'Próximo Partido')}</div>
-                        <div class="score">${esc(m.marcador || 'VS')}</div>
+            const ic = n => `<i class="ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></i>`;
+            const num = v => v === '' || v == null ? null : Number(v);
+            const fila = p => {
+                const gf = num(p.gf), gc = num(p.gc), jugado = gf != null && gc != null;
+                const club = '<b>Tranque Vergara</b>', rival = esc(p.rival || 'Por confirmar');
+                const res = jugado
+                    ? `<span class="cal-res ${gf > gc ? 'gana' : gf < gc ? 'pierde' : 'empata'}" aria-label="${gf > gc ? 'Ganado' : gf < gc ? 'Perdido' : 'Empate'}">${p.visita ? `${gc} - ${gf}` : `${gf} - ${gc}`}</span>`
+                    : '<span class="cal-res pend">Por jugar</span>';
+                return `<tr>
+                    <td class="cal-hora">${esc(p.hora || '')}</td>
+                    <td class="cal-d"><span class="cal-div">${esc(p.division || '')}</span></td>
+                    <td class="cal-p cal-vs">${p.visita ? `${rival} vs ${club}` : `${club} vs ${rival}`}</td>
+                    <td>${res}</td>
+                </tr>`;
+            };
+            document.getElementById('matchList').innerHTML = jornadas.map(j => `
+                <div class="jornada">
+                    <div class="jornada-head">
+                        ${j.campeonato ? `<h3>${esc(j.campeonato)}</h3>` : ''}
+                        <div class="jornada-meta">
+                            ${j.fecha ? `<span>${ic('calendar')}${esc(fechaLarga(j.fecha))}</span>` : ''}
+                            ${j.lugar ? `<span>${ic('map-marker-alt')}${esc(j.lugar)}</span>` : ''}
+                        </div>
                     </div>
-                    <div class="match-team away">${team(m.visita)}</div>
-                    <div class="match-info">
-                        <span><i class="ic"><svg aria-hidden="true"><use href="#i-calendar"/></svg></i> ${esc(m.fecha)}</span>
-                        ${m.hora ? `<span><i class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></i> ${esc(m.hora)}</span>` : ''}
-                        ${m.lugar ? `<span><i class="ic"><svg aria-hidden="true"><use href="#i-map-marker-alt"/></svg></i> ${esc(m.lugar)}</span>` : ''}
-                    </div>
+                    <table class="cal-table">
+                        <thead><tr><th scope="col">Hora</th><th scope="col">División</th><th scope="col">Partido</th><th scope="col">Resultado</th></tr></thead>
+                        <tbody>${[...j.partidos].sort((x, y) => (x.hora || '').localeCompare(y.hora || '')).map(fila).join('')}</tbody>
+                    </table>
                 </div>`).join('');
         }
 

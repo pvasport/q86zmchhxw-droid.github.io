@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f1f4a">
+<link rel="icon" href="media/logo.jpg">
+<title>Página de control · CD Tranque Vergara</title>
+<style>
+:root{--navy:#0f1f4a;--cal:#25c5d3;--cal-dk:#0a7480;--red:#dc2626;--line:#d9e1ea;--muted:#5b6878;--bg:#f2f5f9;--ok:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#0f172a;font-size:16px;line-height:1.45}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-height:44px}
+.btn.red{background:var(--red)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn.sm{padding:8px 12px;font-size:.9rem;min-height:40px}
+.btn:disabled{opacity:.45;cursor:default}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.login .box{background:#fff;border-radius:16px;padding:26px;max-width:420px;width:100%}
+.login img{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:block;object-fit:cover}
+.login h1{font-size:1.25rem;text-align:center}
+.login .sub{color:var(--muted);text-align:center;font-size:.9rem;margin:4px 0 18px}
+.login .btn{width:100%;margin-top:14px}
+.login details{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.login summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.login ol{margin:10px 0 0 18px}.login li{margin-bottom:6px}
+.err{color:var(--red);font-size:.88rem;margin-top:10px;min-height:1.2em}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.92rem}
+.check input{width:20px;height:20px;accent-color:var(--cal-dk)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:760px;margin:0 auto}
+.top img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.top .t{flex:1;min-width:0;font-weight:700;line-height:1.15}.top .t small{display:block;font-weight:400;font-size:.78rem;color:#aab6c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .btn{background:#1f3266;padding:8px 12px;font-size:.85rem;min-height:38px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 130px}
+h2{font-size:1.25rem;margin-bottom:2px}
+.desc{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.switch{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--cal-dk)}
+.switch span small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.f label{display:block;font-weight:600;font-size:.82rem;margin-bottom:4px;color:#334155}
+.f small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=password]{width:100%;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus{outline:none;border-color:var(--cal-dk);box-shadow:0 0 0 3px rgba(37,197,211,.25)}
+input.bad{border-color:var(--red);background:#fff5f5}
+.jh{display:flex;align-items:center;gap:8px;margin:-2px 0 12px}
+.jh h3{flex:1;font-size:1.05rem}
+.pl{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pt{font-weight:800;font-size:.95rem;margin-top:16px;border-left:3px solid var(--red);padding-left:10px}
+.p{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fbfcfe}
+.p .r1{display:grid;grid-template-columns:128px minmax(0,1fr) 44px;gap:8px;align-items:end}
+.p .r2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}
+@media (max-width:560px){.p .r2{grid-template-columns:1fr}}
+.score{display:flex;align-items:center;gap:6px}
+.score input{width:58px;text-align:center;font-weight:800;font-size:1.1rem;padding:0 4px}
+.score span{font-weight:800;color:var(--muted)}
+.vis{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:8px;cursor:pointer}
+.vis input{width:20px;height:20px;accent-color:var(--cal-dk)}
+.del{width:44px;height:44px;border:1.5px solid #f3caca;border-radius:10px;background:#fff;color:var(--red);cursor:pointer;font-size:1.1rem}
+.chip{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.chip.gana{background:#dcfce7;color:#166534}.chip.pierde{background:#fee2e2;color:#991b1b}.chip.empata{background:#e2e8f0;color:#334155}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.savebar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.savebar .st{flex:1;font-size:.88rem;color:var(--muted)}
+.st.dirty{color:var(--red);font-weight:600}.st.ok{color:var(--ok);font-weight:600}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw}
+.toast.bad{background:var(--red)}
+.loading{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:420px){.p .r1{grid-template-columns:118px minmax(0,1fr) 44px}.top .t{font-size:.92rem}.top .t small{display:none}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="box" id="login-form" autocomplete="off">
+    <img src="media/logo.jpg" alt="CD Tranque Vergara">
+    <h1>Página de control</h1>
+    <p class="sub">CD Tranque Vergara · solo administrador</p>
+    <div class="f">
+      <label for="token">Llave de acceso de GitHub</label>
+      <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    </div>
+    <label class="check"><input type="checkbox" id="remember"> Recordar en este dispositivo</label>
+    <button class="btn red" type="submit" id="login-btn">Entrar</button>
+    <div class="err" id="login-err" aria-live="polite"></div>
+    <details>
+      <summary>¿Cómo obtengo mi llave?</summary>
+      <ol>
+        <li>En GitHub abre <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>.</li>
+        <li>Si ya tienes la llave del panel de PVA SPORT, tócala y en <b>Repository access</b> agrega <b>tranquevergara-web</b>. Si no, toca <b>Generate new token</b>.</li>
+        <li>En <b>Repository access</b> elige <b>Only select repositories</b> e incluye <b>tranquevergara-web</b>.</li>
+        <li>En <b>Permissions → Repository permissions</b> pon <b>Contents</b> en <b>Read and write</b>.</li>
+        <li>Copia la llave y pégala aquí. GitHub la muestra una sola vez.</li>
+      </ol>
+    </details>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="top">
+      <img src="media/logo.jpg" alt="">
+      <div class="t">Página de control<small id="who"></small></div>
+      <a class="btn" href="./#calendario" target="_blank" rel="noopener">Ver sitio</a>
+      <button class="btn" id="logout" type="button">Salir</button>
+    </div>
+  </header>
+  <main id="main"><div class="loading">Cargando calendario…</div></main>
+  <div class="savebar">
+    <div class="in">
+      <span class="st" id="status" aria-live="polite">Sin cambios</span>
+      <button class="btn red" id="save" type="button" disabled>Publicar</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="divs"></datalist>
+
+<script>
+"use strict";
+const OWNER = "pvasport", REPO = "tranquevergara-web", BRANCH = "main", FILE = "calendario.json";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const KEY = "tv_admin_token";
+
+let token = "", data = null, sha = "", dirty = false;
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+
+function toast(msg, bad) {
+  const t = el("div", { className: "toast" + (bad ? " bad" : ""), textContent: msg, role: "status" });
+  document.body.append(t); setTimeout(() => t.remove(), bad ? 6000 : 3500);
+}
+function setDirty(v = true) {
+  dirty = v; $("#save").disabled = !v;
+  const st = $("#status"); st.className = "st" + (v ? " dirty" : "");
+  st.textContent = v ? "Tienes cambios sin publicar" : "Sin cambios";
+}
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+/* ---------- GitHub ---------- */
+async function gh(path, opts = {}) {
+  const r = await fetch(path.startsWith("http") ? path : API + path, {
+    ...opts, cache: "no-store",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
+  });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return r.json();
+}
+const toB64 = s => { const b = new TextEncoder().encode(s); let o = ""; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(o); };
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+async function login(t, remember) {
+  token = t.trim();
+  const user = await gh("https://api.github.com/user");
+  if (user.login.toLowerCase() !== OWNER) throw Object.assign(new Error("Esta llave no pertenece a la cuenta del club."), { status: 403 });
+  const repo = await gh("");
+  if (!repo.permissions?.push) throw Object.assign(new Error("La llave no tiene permiso de escritura (Contents: Read and write)."), { status: 403 });
+  (remember ? localStorage : sessionStorage).setItem(KEY, token);
+  $("#who").textContent = "Conectado como " + user.login;
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  loadDivisiones();
+  await load();
+}
+async function load() {
+  const f = await gh(`/contents/${FILE}?ref=${BRANCH}`);
+  data = normalizar(JSON.parse(fromB64(f.content))); sha = f.sha;
+  setDirty(false); render();
+}
+function logout() {
+  localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+  token = ""; data = null; dirty = false; location.reload();
+}
+async function loadDivisiones() {
+  const nombres = new Set();
+  for (const f of ["divisiones.json", "adultos.json"]) {
+    try { (await (await fetch(f, { cache: "no-store" })).json()).forEach(d => d.nombre && nombres.add(d.nombre)); } catch (_) {}
+  }
+  $("#divs").replaceChildren(...[...nombres].map(n => el("option", { value: n })));
+}
+
+/* ---------- Datos ---------- */
+const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
+const nuevoPartido = (j) => {
+  const ult = j.partidos[j.partidos.length - 1];
+  return { hora: ult ? sumarMin(ult.hora, 70) : "", division: "", rival: j.rival || "", visita: false, gf: "", gc: "" };
+};
+const nuevaJornada = () => ({ campeonato: data.jornadas[0]?.campeonato || "", fecha: hoy(), lugar: data.jornadas[0]?.lugar || "", rival: "", partidos: [] });
+function sumarMin(h, m) {
+  const x = /^(\d{1,2}):(\d{2})$/.exec(h || ""); if (!x) return "";
+  const t = (+x[1] * 60 + +x[2] + m) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+}
+function normalizar(d) {
+  d.mostrar = !!d.mostrar;
+  d.jornadas = Array.isArray(d.jornadas) ? d.jornadas : [];
+  d.jornadas.forEach(j => { j.partidos = Array.isArray(j.partidos) ? j.partidos : []; ["campeonato", "fecha", "lugar", "rival"].forEach(k => j[k] = j[k] || ""); });
+  return d;
+}
+const resultado = p => {
+  if (p.gf === "" || p.gc === "") return null;
+  return +p.gf > +p.gc ? ["gana", "Ganado"] : +p.gf < +p.gc ? ["pierde", "Perdido"] : ["empata", "Empate"];
+};
+
+/* ---------- Editor ---------- */
+let uid = 0;
+function campo(label, input, ayuda) {
+  input.id ||= "f" + (++uid);
+  return el("div", { className: "f" }, el("label", { htmlFor: input.id, textContent: label }), input, ayuda ? el("small", { textContent: ayuda }) : null);
+}
+function txt(obj, key, props = {}, onInput) {
+  const i = el("input", { type: "text", value: obj[key] ?? "", ...props });
+  i.addEventListener("input", () => { i.classList.remove("bad"); const prev = obj[key]; obj[key] = i.value; onInput?.(prev, i.value); setDirty(); });
+  return i;
+}
+
+function render() {
+  const main = $("#main");
+  const mostrar = el("input", { type: "checkbox", checked: data.mostrar });
+  mostrar.addEventListener("change", () => { data.mostrar = mostrar.checked; setDirty(); });
+  main.replaceChildren(
+    el("h2", { textContent: "Calendario de partidos" }),
+    el("p", { className: "desc", textContent: "Edita las fechas, los partidos y los resultados. Al terminar toca Publicar: el sitio se actualiza en 1 a 2 minutos." }),
+    el("div", { className: "card" }, el("label", { className: "switch" }, mostrar,
+      el("span", {}, "Mostrar calendario en el sitio", el("small", { textContent: "Si lo apagas, la sección Calendario desaparece del sitio y del menú." })))),
+    ...data.jornadas.map((j, ji) => renderJornada(j, ji)),
+    el("div", { className: "acts" }, boton("+ Agregar otra fecha", "ghost", () => { data.jornadas.push(nuevaJornada()); setDirty(); render(); }))
+  );
+}
+
+function boton(texto, cls, fn, props = {}) {
+  const b = el("button", { type: "button", className: "btn sm " + cls, textContent: texto, ...props });
+  b.addEventListener("click", fn); return b;
+}
+
+function renderJornada(j, ji) {
+  const fecha = el("input", { type: "date", value: /^\d{4}-\d{2}-\d{2}$/.test(j.fecha) ? j.fecha : "" });
+  fecha.addEventListener("input", () => { fecha.classList.remove("bad"); j.fecha = fecha.value; setDirty(); });
+  const lista = el("div", { className: "pl" });
+  const pintar = () => lista.replaceChildren(...(j.partidos.length ? j.partidos.map((p, pi) => renderPartido(j, p, pi, pintar)) : [el("p", { className: "desc", textContent: "Aún no hay partidos. Toca “Agregar partido”." })]));
+  // Si cambias el rival del día, se actualizan los partidos que tenían el rival anterior
+  const rival = txt(j, "rival", { placeholder: "Ej: Libertad" }, (antes, ahora) => {
+    let n = 0; j.partidos.forEach(p => { if (p.rival === antes) { p.rival = ahora; n++; } });
+    if (n) pintar();
+  });
+  pintar();
+  return el("section", { className: "card" },
+    el("div", { className: "jh" },
+      el("h3", { textContent: data.jornadas.length > 1 ? `Fecha ${ji + 1}` : "Fecha del partido" }),
+      data.jornadas.length > 1 ? boton("Quitar fecha", "ghost", () => {
+        if (!confirm("¿Quitar esta fecha con todos sus partidos?")) return;
+        data.jornadas.splice(ji, 1); setDirty(); render();
+      }) : null),
+    el("div", { className: "grid" },
+      campo("Campeonato", txt(j, "campeonato", { placeholder: "Ej: Campeonato de Clausura" })),
+      campo("Día", fecha),
+      campo("Lugar", txt(j, "lugar", { placeholder: "Ej: Cancha El Complejo" })),
+      campo("Rival del día", rival, "Se copia en cada partido nuevo. Puedes cambiarlo en una división.")),
+    el("div", { className: "pt", textContent: "Partidos" }),
+    lista,
+    el("div", { className: "acts" },
+      boton("+ Agregar partido", "", () => { j.partidos.push(nuevoPartido(j)); setDirty(); pintar(); lista.lastElementChild?.querySelector("input")?.focus(); }),
+      boton("Borrar resultados", "ghost", () => {
+        if (!j.partidos.some(p => p.gf !== "" || p.gc !== "")) return toast("No hay resultados que borrar.");
+        if (!confirm("¿Borrar todos los resultados de esta fecha?")) return;
+        j.partidos.forEach(p => { p.gf = ""; p.gc = ""; }); setDirty(); pintar();
+      }))
+  );
+}
+
+function renderPartido(j, p, pi, pintar) {
+  const hora = el("input", { type: "time", value: p.hora || "" });
+  hora.addEventListener("input", () => { hora.classList.remove("bad"); p.hora = hora.value; setDirty(); });
+  const div = txt(p, "division", { placeholder: "Ej: Juvenil", autocomplete: "off" }); div.setAttribute("list", "divs");
+  const del = el("button", { type: "button", className: "del", textContent: "✕", ariaLabel: "Quitar partido", title: "Quitar partido" });
+  del.addEventListener("click", () => { if (confirm(`¿Quitar el partido ${p.division || ""}?`)) { j.partidos.splice(pi, 1); setDirty(); pintar(); } });
+  const chip = el("span", { className: "chip" });
+  const pintarChip = () => { const r = resultado(p); chip.className = "chip " + (r ? r[0] : ""); chip.textContent = r ? r[1] : "Por jugar"; };
+  const gol = key => {
+    const i = el("input", { type: "number", min: 0, max: 99, step: 1, inputMode: "numeric", value: p[key], placeholder: "–" });
+    i.addEventListener("input", () => { i.classList.remove("bad"); p[key] = i.value === "" ? "" : String(Math.max(0, Math.min(99, Math.trunc(+i.value)))); setDirty(); pintarChip(); });
+    return i;
+  };
+  const gf = gol("gf"), gc = gol("gc");
+  gf.ariaLabel = "Goles de Tranque Vergara"; gc.ariaLabel = "Goles del rival";
+  const vis = el("input", { type: "checkbox", checked: !!p.visita });
+  vis.addEventListener("change", () => { p.visita = vis.checked; setDirty(); });
+  pintarChip();
+  const box = el("div", { className: "p" },
+    el("div", { className: "r1" }, campo("Hora", hora), campo("División", div), del),
+    el("div", { className: "r2" },
+      campo("Rival", txt(p, "rival", { placeholder: "Ej: Libertad" })),
+      el("div", { className: "f" }, el("label", { textContent: "Resultado (Tranque – Rival)" }),
+        el("div", { className: "score" }, gf, el("span", { textContent: "–" }), gc, chip))),
+    el("label", { className: "vis" }, vis, "Jugamos de visita"));
+  box._campos = { hora, div, gf, gc };
+  return box;
+}
+
+/* ---------- Publicar ---------- */
+function validar() {
+  const errores = [];
+  document.querySelectorAll("input.bad").forEach(i => i.classList.remove("bad"));
+  const secciones = [...document.querySelectorAll("#main section.card")];
+  data.jornadas.forEach((j, ji) => {
+    const sec = secciones[ji];
+    if (!j.fecha) { errores.push(`Fecha ${ji + 1}: falta el día.`); sec?.querySelector('input[type=date]')?.classList.add("bad"); }
+    const cajas = sec ? [...sec.querySelectorAll(".p")] : [];
+    j.partidos.forEach((p, pi) => {
+      const c = cajas[pi]?._campos || {}, n = p.division || `partido ${pi + 1}`;
+      if (!p.hora) { errores.push(`${n}: falta la hora.`); c.hora?.classList.add("bad"); }
+      if (!p.division.trim()) { errores.push(`Partido ${pi + 1}: falta la división.`); c.div?.classList.add("bad"); }
+      if ((p.gf === "") !== (p.gc === "")) { errores.push(`${n}: el resultado está incompleto.`); (p.gf === "" ? c.gf : c.gc)?.classList.add("bad"); }
+    });
+  });
+  if (data.mostrar && !data.jornadas.some(j => j.partidos.length)) errores.push("El calendario está visible pero no tiene partidos.");
+  return errores;
+}
+async function save() {
+  const errores = validar();
+  if (errores.length) { toast(errores[0] + (errores.length > 1 ? ` (y ${errores.length - 1} más)` : ""), true); document.querySelector("input.bad")?.focus(); return; }
+  $("#save").disabled = true; $("#status").className = "st"; $("#status").textContent = "Publicando…";
+  try {
+    const limpio = { ...data, jornadas: data.jornadas.map(j => ({ ...j,
+      campeonato: j.campeonato.trim(), lugar: j.lugar.trim(), rival: j.rival.trim(),
+      partidos: [...j.partidos].sort((a, b) => a.hora.localeCompare(b.hora)).map(p => ({ ...p, division: p.division.trim(), rival: p.rival.trim() })) })) };
+    const r = await gh(`/contents/${FILE}`, { method: "PUT", body: JSON.stringify({ message: "Página de control: actualiza calendario", content: toB64(JSON.stringify(limpio, null, 2) + "\n"), sha, branch: BRANCH }) });
+    sha = r.content.sha; data = normalizar(limpio); setDirty(false); render();
+    const st = $("#status"); st.className = "st ok"; st.textContent = "✓ Publicado. El sitio se actualiza en 1 a 2 minutos.";
+  } catch (e) {
+    setDirty(true);
+    if (e.status === 409) toast("El calendario cambió en otro lugar. Recarga la página para ver la última versión.", true);
+    else if (e.status === 401) { toast("Tu llave venció o fue revocada. Ingresa de nuevo.", true); setTimeout(logout, 2500); }
+    else toast("No se pudo publicar: " + e.message, true);
+  }
+}
+
+/* ---------- Eventos ---------- */
+$("#save").addEventListener("click", save);
+$("#logout").addEventListener("click", () => { if (!dirty || confirm("Tienes cambios sin publicar. ¿Salir igual?")) logout(); });
+$("#login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = $("#token").value; if (!t.trim()) { $("#login-err").textContent = "Pega tu llave para entrar."; return; }
+  $("#login-btn").disabled = true; $("#login-err").textContent = "";
+  try { await login(t, $("#remember").checked); $("#token").value = ""; }
+  catch (err) {
+    token = "";
+    $("#login-err").textContent = err.status === 401 ? "Llave inválida o vencida." : err.status === 404 ? "La llave no tiene acceso al repositorio tranquevergara-web." : err.message;
+  } finally { $("#login-btn").disabled = false; }
+});
+const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
+if (saved) login(saved, !!localStorage.getItem(KEY)).catch(() => { token = ""; localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); });
+</script>
+</body>
+</html>
